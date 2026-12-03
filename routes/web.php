@@ -8,6 +8,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\StudioController;
+use App\Http\Controllers\BookingController;
 
 
 // Главная страница
@@ -45,6 +46,13 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/personalaccount', function () {
         return view('personalaccount');
     })->name('personalaccount');
+
+
+    // Бронирование студий (Функция 12)
+    Route::get('/studios/{id}', [StudioController::class, 'show'])->name('studios.show');
+    Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
+    Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
+    Route::post('/bookings/{id}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
 
     // Корзина
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');

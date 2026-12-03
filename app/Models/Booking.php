@@ -18,6 +18,11 @@ class Booking extends Model
         'status',
     ];
 
+    protected $casts = [
+        'booking_date' => 'date',
+        'booking_time' => 'datetime:H:i',
+    ];
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

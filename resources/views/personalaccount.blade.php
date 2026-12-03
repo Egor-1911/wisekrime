@@ -28,6 +28,7 @@
             <a href="{{ route('profile.show') }}" class="personal-account__action">Редактировать профиль</a>
             <a href="{{ route('orders.index') }}" class="personal-account__action">Заказы</a>
             <a href="{{ route('cart.index') }}" class="personal-account__action">Корзина</a>
+            <a href="{{ route('bookings.index') }}" class="personal-account__action">Бронирования</a>
 
             <form action="{{ route('logout') }}" method="POST" style="width: 80%;">
                 @csrf
