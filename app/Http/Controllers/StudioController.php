@@ -24,7 +24,7 @@ class StudioController extends Controller
         }
 
         $studios = $query->orderBy('name')->get();
-
+        
         return view('studios', compact('studios'));
     }
 
