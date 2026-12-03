@@ -39,7 +39,7 @@ class User extends Authenticatable
     }
 
 
-    public function bookings(): HasMany
+    public function bookings(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Booking::class);
     }

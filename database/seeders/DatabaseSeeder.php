@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             BeatSeeder::class,
             LicenseSeeder::class,
+            StudioSeeder::class,
         ]);
     }
 }

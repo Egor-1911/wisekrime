@@ -7,6 +7,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\StudioController;
 
 
 // Главная страница
@@ -16,7 +17,8 @@ Route::get('/', function () {
 
 // Каталог и информационные страницы
 Route::get('/beats', [BeatController::class, 'index'])->name('beats');
-Route::get('/studios', function () { return view('studios'); })->name('studios');
+Route::get('/studios', [StudioController::class, 'index'])->name('studios');
+Route::get('/studios/{id}', [StudioController::class, 'show'])->name('studios.show');
 Route::get('/mixing', function () { return view('mixing'); })->name('mixing');
 Route::get('/covers', function () { return view('covers'); })->name('covers');
 Route::get('/licenses', function () { return view('licenses'); })->name('licenses');

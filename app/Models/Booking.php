@@ -2,24 +2,20 @@
 
 namespace App\Models;
 
-
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Booking extends Model
 {
-    protected $table = 'bookings';
-
     protected $fillable = [
         'user_id',
         'studio_id',
         'booking_date',
-        'start_time',
-        'end_time',
-    ];
-
-    protected $casts = [
-        'booking_date' => 'date',
+        'booking_time',
+        'duration_hours',
+        'contact_phone',
+        'comment',
+        'status',
     ];
 
     public function user(): BelongsTo

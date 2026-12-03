@@ -6,18 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->foreignId('studio_id')->constrained('studios')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('studio_id')->constrained('studios')->cascadeOnDelete();
             $table->date('booking_date');
-            $table->time('start_time');
-            $table->time('end_time');
+            $table->time('booking_time');
+            $table->integer('duration_hours')->default(2);
+            $table->string('contact_phone', 20);
+            $table->text('comment')->nullable();
+            $table->enum('status', ['pending', 'confirmed', 'cancelled'])->default('pending');
             $table->timestamps();
         });
     }
