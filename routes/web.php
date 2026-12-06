@@ -79,7 +79,24 @@ Route::middleware(['auth'])->group(function () {
 //админ панель
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
+
+    // Пользователи и заказы (только просмотр)
     Route::get('/users', [AdminController::class, 'users'])->name('users');
     Route::get('/orders', [AdminController::class, 'orders'])->name('orders');
+
+    // Управление товарами (битами) — полный CRUD
     Route::get('/beats', [AdminController::class, 'beats'])->name('beats');
+    Route::get('/beats/create', [AdminController::class, 'createBeat'])->name('beats.create');
+    Route::post('/beats', [AdminController::class, 'storeBeat'])->name('beats.store');
+    Route::get('/beats/{id}/edit', [AdminController::class, 'editBeat'])->name('beats.edit');
+    Route::post('/beats/{id}', [AdminController::class, 'updateBeat'])->name('beats.update');
+    Route::delete('/beats/{id}', [AdminController::class, 'deleteBeat'])->name('beats.delete');
+
+    // Управление студиями — полный CRUD
+    Route::get('/studios', [AdminController::class, 'studios'])->name('studios');
+    Route::get('/studios/create', [AdminController::class, 'createStudio'])->name('studios.create');
+    Route::post('/studios', [AdminController::class, 'storeStudio'])->name('studios.store');
+    Route::get('/studios/{id}/edit', [AdminController::class, 'editStudio'])->name('studios.edit');
+    Route::post('/studios/{id}', [AdminController::class, 'updateStudio'])->name('studios.update');
+    Route::delete('/studios/{id}', [AdminController::class, 'deleteStudio'])->name('studios.delete');
 });
