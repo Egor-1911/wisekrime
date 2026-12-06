@@ -14,9 +14,10 @@ return new class extends Migration
         Schema::create('licenses', function (Blueprint $table) {
             $table->id();
             $table->string('name', 100);
-            $table->string('description', 200);
+            $table->string('description', 255);
             $table->decimal('price', 10, 2);
-            $table->string('type');
+            $table->string('type', 50);
+            $table->string('category', 20)->default('beat');
             $table->timestamps();
         });
     }

@@ -13,10 +13,11 @@ return new class extends Migration
     {
         Schema::create('order_items', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('mixing_id')->nullable()->constrained('mixing')->onDelete('cascade');
-            $table->foreignId('order_id')->constrained('orders')->onDelete('cascade');
-            $table->foreignId('cover_id')->nullable()->constrained('covers')->onDelete('cascade');
-            $table->foreignId('beat_id')->nullable()->constrained('beats')->onDelete('cascade');
+            $table->foreignId('order_id')->constrained('orders')->cascadeOnDelete();
+            $table->string('name', 200)->nullable();
+            $table->foreignId('beat_id')->nullable()->constrained('beats')->nullOnDelete();
+            $table->foreignId('mixing_id')->nullable()->constrained('mixing')->nullOnDelete();
+            $table->foreignId('cover_id')->nullable()->constrained('covers')->nullOnDelete();
             $table->decimal('price', 10, 2);
             $table->timestamps();
         });
