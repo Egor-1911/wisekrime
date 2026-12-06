@@ -7,6 +7,7 @@
 @endpush
 
 @section('content')
+<br>
 <div class="mixing">
     <h1 class="mixing__title">Сведение</h1>
     <h2 class="mixing__subtitle">Наши Инженеры</h2>
@@ -57,8 +58,6 @@
                 <h3>ASPHALT 8</h3>
                 <h5>MACAN</h5>
             </div>
-            <img class="mixing__track-duration" src="{{ asset('img/duration.png') }}" alt="duration">
-            <img class="mixing__track-play" src="{{ asset('img/play.png') }}" alt="play">
         </div>
         <div class="mixing__track">
             <img class="mixing__track-cover" src="{{ asset('img/offbeat.png') }}" alt="OffBeat Freestyle">
@@ -66,8 +65,6 @@
                 <h3>OFFBEAT</h3>
                 <h5>ROCKET</h5>
             </div>
-            <img class="mixing__track-duration" src="{{ asset('img/duration.png') }}" alt="duration">
-            <img class="mixing__track-play" src="{{ asset('img/play.png') }}" alt="play">
         </div>
         <div class="mixing__track">
             <img class="mixing__track-cover" src="{{ asset('img/losiento.png') }}" alt="Lo Siento">
@@ -75,8 +72,6 @@
                 <h3>Lo Siento</h3>
                 <h5>Big Baby Tape</h5>
             </div>
-            <img class="mixing__track-duration" src="{{ asset('img/duration.png') }}" alt="duration">
-            <img class="mixing__track-play" src="{{ asset('img/play.png') }}" alt="play">
         </div>
         <div class="mixing__track">
             <img class="mixing__track-cover" src="{{ asset('img/goyard.png') }}" alt="goyard">
@@ -84,8 +79,6 @@
                 <h3>2 GOYARD</h3>
                 <h5>FRIENDLY THUG 52 NGG</h5>
             </div>
-            <img class="mixing__track-duration" src="{{ asset('img/duration.png') }}" alt="duration">
-            <img class="mixing__track-play" src="{{ asset('img/play.png') }}" alt="play">
         </div>
         <div class="mixing__track">
             <img class="mixing__track-cover" src="{{ asset('img/shadow.png') }}" alt="Моя Тень и Я">
@@ -93,8 +86,6 @@
                 <h3>Моя Тень и Я</h3>
                 <h5>Kizaru</h5>
             </div>
-            <img class="mixing__track-duration" src="{{ asset('img/duration.png') }}" alt="duration">
-            <img class="mixing__track-play" src="{{ asset('img/play.png') }}" alt="play">
         </div>
         <div class="mixing__track">
             <img class="mixing__track-cover" src="{{ asset('img/bratland.png') }}" alt="bratland">
@@ -102,8 +93,6 @@
                 <h3>Белый</h3>
                 <h5>MACAN, Step</h5>
             </div>
-            <img class="mixing__track-duration" src="{{ asset('img/duration.png') }}" alt="duration">
-            <img class="mixing__track-play" src="{{ asset('img/play.png') }}" alt="play">
         </div>
         <div class="mixing__track">
             <img class="mixing__track-cover" src="{{ asset('img/businessclas.png') }}" alt="Business Class">
@@ -111,8 +100,6 @@
                 <h3>Бизнес Класс</h3>
                 <h5>Baby Melo</h5>
             </div>
-            <img class="mixing__track-duration" src="{{ asset('img/duration.png') }}" alt="duration">
-            <img class="mixing__track-play" src="{{ asset('img/play.png') }}" alt="play">
         </div>
         <div class="mixing__track">
             <img class="mixing__track-cover" src="{{ asset('img/dontchill.png') }}" alt="не расслабляйся">
@@ -120,8 +107,6 @@
                 <h3>не расслабляйся</h3>
                 <h5>Скриптонит</h5>
             </div>
-            <img class="mixing__track-duration" src="{{ asset('img/duration.png') }}" alt="duration">
-            <img class="mixing__track-play" src="{{ asset('img/play.png') }}" alt="play">
         </div>
         <div class="mixing__track">
             <img class="mixing__track-cover" src="{{ asset('img/eclipse.png') }}" alt="Eclipse">
@@ -129,8 +114,6 @@
                 <h3>Eclipse</h3>
                 <h5>FRIENDLY THUG 52 NGG</h5>
             </div>
-            <img class="mixing__track-duration" src="{{ asset('img/duration.png') }}" alt="duration">
-            <img class="mixing__track-play" src="{{ asset('img/play.png') }}" alt="play">
         </div>
     </div>
 </div>

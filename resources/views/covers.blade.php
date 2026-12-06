@@ -7,6 +7,7 @@
 @endpush
 
 @section('content')
+<br>
 <div class="covers">
     <section class="covers__gallery">
         <h1 class="covers__title">Обложки</h1>

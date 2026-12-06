@@ -7,6 +7,7 @@
 @endpush
 
 @section('content')
+<br>
 <h1 class="licenses__title">Лицензии</h1>
 <br>
 <div class="licenses__list">
@@ -24,7 +25,7 @@
             <li>- Размещение: На Spotify, Apple Music, iTunes и других платформах</li>
             <li>- Продажи: Разрешено продавать до 3 000 копий</li>
         </ul>
-        <button>Оформить лицензию</button>
+        <a href="{{ route('cart.index') }}">Корзина</a>
     </div>
 
     <div class="licenses__card">
@@ -41,7 +42,7 @@
             <li>- Размещение: На Spotify, Apple Music, iTunes и других платформах</li>
             <li>- Продажи: Разрешено продавать до 5 000 копий</li>
         </ul>
-        <button>Оформить лицензию</button>
+        <a href="{{ route('cart.index') }}">Корзина</a>
     </div>
 
     <div class="licenses__card">
@@ -58,7 +59,7 @@
             <li>- Размещение: На Spotify, Apple Music, iTunes и других платформах</li>
             <li>- Продажи: Неограниченное количество продаж и стримингов</li>
         </ul>
-        <button>Оформить лицензию</button>
+        <a href="{{ route('cart.index') }}">Корзина</a>
     </div>
 
     <div class="licenses__card">
@@ -75,7 +76,7 @@
             <li>- Размещение: На Spotify, Apple Music, iTunes и других платформах</li>
             <li>- Продажи: Разрешено продавать до 3 000 копий</li>
         </ul>
-        <button>Оформить лицензию</button>
+        <a href="{{ route('cart.index') }}">Корзина</a>
     </div>
 
     <div class="licenses__card">
@@ -92,7 +93,7 @@
             <li>- Размещение: На Spotify, Apple Music, iTunes и других платформах</li>
             <li>- Продажи: Разрешено продавать до 8 000 копий</li>
         </ul>
-        <button>Оформить лицензию</button>
+        <a href="{{ route('cart.index') }}">Корзина</a>
     </div>
 
     <div class="licenses__card">
@@ -109,7 +110,8 @@
             <li>- Размещение: На Spotify, Apple Music, iTunes и других платформах</li>
             <li>- Продажи: Разрешено продавать до 6 000 копий</li>
         </ul>
-        <button>Оформить лицензию</button>
+        <a href="{{ route('cart.index') }}">Корзина</a>
     </div>
 </div>
+<br>
 @endsection

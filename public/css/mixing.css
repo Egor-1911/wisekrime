@@ -133,10 +133,12 @@ body {
     flex-direction: column;
     background-color: #363636;
     width: 336px;
-    height: 500px;
+    height: auto;
+    padding: 20px;
     gap: 20px;
     border-radius: 15px;
     border: 3px solid black;
+    transition: all 0.2s ease;
 }
 
 .mixing__track:hover {
@@ -145,20 +147,22 @@ body {
 }
 
 .mixing__track-cover {
-    height: 50%;
+    height: 280px;
     object-fit: cover;
     object-position: center;
-    width: 75%;
+    width: 85%;
     border-radius: 15px;
     border: 1px solid black;
 }
 
 .mixing__track-info {
-    width: 75%;
+    width: 85%;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: 10px;
+    padding-bottom: 10px;
 }
 
 .mixing__track-info h3 {
@@ -168,26 +172,13 @@ body {
 
 .mixing__track-info h5 {
     font-size: 18px;
-    color: white;
+    color: #ccc;
 }
 
 
 
-.mixing__track-duration {
-    width: 75%;
-}
-
-.mixing__track-play {
-    width: 13%;
-}
-
-.mixing__track-play:hover {
-    transform: scale(1.03);
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
 
 /* Адаптивка */
-
 @media (max-width: 1200px) {
     .mixing {
         height: auto;
@@ -239,24 +230,27 @@ body {
     .mixing__works {
         width: 80%;
         grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(5, 1fr);
-        gap: 60px 0;
+        grid-template-rows: auto;
+        gap: 40px 0;
     }
 
     .mixing__track {
         width: 300px;
-        height: 470px;
+        height: auto;
+    }
+
+    .mixing__track-cover {
+        height: 250px;
     }
 
     .mixing__track-info h3 {
         font-size: 22px;
     }
 
-    .mixing__track-info h4 {
+    .mixing__track-info h5 {
         font-size: 16px;
     }
 }
-
 
 @media (max-width: 900px) {
     .mixing__engineers {
@@ -306,17 +300,16 @@ body {
     .mixing__track {
         width: 90%;
         max-width: 340px;
-        height: 450px;
+        height: auto;
     }
 
     .mixing__track-cover {
         width: 85%;
-        height: 55%;
+        height: 260px;
     }
 
-    .mixing__track-info,
-    .mixing__track-duration {
-        width: 90%;
+    .mixing__track-info {
+        width: 85%;
         align-items: center;
         text-align: center;
     }
@@ -376,31 +369,21 @@ body {
     }
 
     .mixing__track {
-        height: 440px;
+        height: auto;
         width: 80%;
         max-width: none;
     }
 
-    .mixing__track:nth-child(n + 4) {
-        display: none;
-    }
-
     .mixing__track-cover {
-        height: 50%;
-        width: 75%;
-
+        height: 220px;
+        width: 85%;
     }
-
 
     .mixing__track-info h3 {
         font-size: 20px;
     }
 
-    .mixing__track-info h4 {
+    .mixing__track-info h5 {
         font-size: 15px;
-    }
-
-    .mixing__track-play {
-        width: 20%;
     }
 }

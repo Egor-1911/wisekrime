@@ -7,6 +7,7 @@
 @endpush
 
 @section('content')
+<br>
 <div class="beats">
     <h1 class="beats__title">Биты</h1>
 

@@ -146,7 +146,7 @@
         <a href="{{ route('checkout') }}" class="cart__checkout-btn">Оформить заказ</a>
     @else
         <div class="cart__empty">
-            <h3>Ваша корзина пуста 😔</h3>
+            <h3>Ваша корзина пуста</h3>
             <a href="{{ route('beats') }}" style="color: #DE0000; font-size: 18px; margin-top: 20px; display: inline-block;">Перейти к каталогу битов</a>
         </div>
     @endif
