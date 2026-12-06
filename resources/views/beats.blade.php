@@ -80,9 +80,6 @@
             </div>
         @endforelse
     </div>
-
-    <div class="beats__load-more">
-        <button>Показать больше</button>
-    </div>
 </div>
+<br>
 @endsection
