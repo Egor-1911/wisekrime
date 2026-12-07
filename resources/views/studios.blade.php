@@ -17,12 +17,13 @@
             <input class="studios__search-input" type="search" name="search"
                    placeholder="Какую студию вы хотите найти?"
                    value="{{ request('search') }}">
+                   @if(request('search'))
+                        <a href="{{ route('studios') }}" class="studios__search-reset">Сбросить поиск</a>
+                    @endif
             <button type="submit" class="studios__search-btn">Найти</button>
         </form>
 
-        @if(request('search'))
-            <a href="{{ route('studios') }}" class="studios__search-reset">Сбросить поиск</a>
-        @endif
+        
 
         <!-- Список + Карта -->
         <div class="studios__content">
