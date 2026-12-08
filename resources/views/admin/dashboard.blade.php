@@ -71,27 +71,6 @@
     }
     .admin-section__link:hover { color: #b80000; }
 
-    /* Таблица последних заказов */
-    .admin-mini-table {
-        width: 100%;
-    }
-    .admin-mini-table__row {
-        display: grid;
-        grid-template-columns: 80px 1fr 150px 120px;
-        padding: 12px 0;
-        border-bottom: 1px solid #444;
-        color: white; align-items: center;
-    }
-    .admin-mini-table__row:last-child { border-bottom: none; }
-    .admin-mini-table__row:hover { background-color: #454545; margin: 0 -25px; padding-left: 25px; padding-right: 25px; }
-    .admin-mini-table__id {
-        color: #DE0000; font-weight: bold;
-    }
-    .admin-mini-table__empty {
-        text-align: center; color: #aaa;
-        padding: 20px;
-    }
-
     /* Быстрые действия */
     .admin-actions {
         display: grid;
@@ -115,15 +94,6 @@
     }
     .admin-actions__btn--secondary:hover {
         background-color: #555;
-    }
-
-    @media (max-width: 900px) {
-        .admin-mini-table__row {
-            grid-template-columns: 80px 1fr 120px;
-        }
-        .admin-mini-table__row > :nth-child(4) {
-            display: none;
-        }
     }
 
     @media (max-width: 600px) {
@@ -169,28 +139,13 @@
     <div class="admin-stats">
         <div class="admin-stats__card">
             <div class="admin-stats__icon"></div>
-            <div class="admin-stats__value">{{ $stats['users'] }}</div>
-            <div class="admin-stats__label">Пользователей</div>
-        </div>
-        <div class="admin-stats__card">
-            <div class="admin-stats__icon"></div>
             <div class="admin-stats__value">{{ $stats['beats'] }}</div>
             <div class="admin-stats__label">Битов</div>
         </div>
         <div class="admin-stats__card">
             <div class="admin-stats__icon"></div>
-            <div class="admin-stats__value">{{ $stats['orders'] }}</div>
-            <div class="admin-stats__label">Заказов</div>
-        </div>
-        <div class="admin-stats__card">
-            <div class="admin-stats__icon"></div>
             <div class="admin-stats__value">{{ $stats['studios'] }}</div>
             <div class="admin-stats__label">Студий</div>
-        </div>
-        <div class="admin-stats__card">
-            <div class="admin-stats__icon"></div>
-            <div class="admin-stats__value">{{ number_format($stats['revenue'], 0, ',', ' ') }} ₽</div>
-            <div class="admin-stats__label">Выручка</div>
         </div>
     </div>
 
@@ -206,71 +161,13 @@
             <a href="{{ route('admin.studios.create') }}" class="admin-actions__btn">
                 Добавить студию
             </a>
-            <a href="{{ route('admin.orders') }}" class="admin-actions__btn admin-actions__btn--secondary">
-                Все заказы
+            <a href="{{ route('admin.beats') }}" class="admin-actions__btn admin-actions__btn--secondary">
+                Все биты
             </a>
-            <a href="{{ route('admin.users') }}" class="admin-actions__btn admin-actions__btn--secondary">
-                Все пользователи
+            <a href="{{ route('admin.studios') }}" class="admin-actions__btn admin-actions__btn--secondary">
+                Все студии
             </a>
         </div>
-    </div>
-
-    <!-- Последние заказы -->
-    <div class="admin-section">
-        <div class="admin-section__header">
-            <h2 class="admin-section__title">Последние заказы</h2>
-            <a href="{{ route('admin.orders') }}" class="admin-section__link">Все заказы →</a>
-        </div>
-
-        @if($latestOrders->isNotEmpty())
-            <div class="admin-mini-table">
-                <div class="admin-mini-table__row" style="font-weight: bold; color: #aaa; font-size: 14px;">
-                    <div>№</div>
-                    <div>Пользователь</div>
-                    <div>Сумма</div>
-                    <div>Дата</div>
-                </div>
-                @foreach($latestOrders as $order)
-                    <div class="admin-mini-table__row">
-                        <div class="admin-mini-table__id">#{{ $order->id }}</div>
-                        <div>{{ $order->user->name ?? 'Неизвестно' }}</div>
-                        <div>{{ number_format($order->total_price, 0, ',', ' ') }} ₽</div>
-                        <div>{{ $order->created_at->format('d.m.Y H:i') }}</div>
-                    </div>
-                @endforeach
-            </div>
-        @else
-            <div class="admin-mini-table__empty">Заказов пока нет</div>
-        @endif
-    </div>
-
-    <!-- Последние пользователи -->
-    <div class="admin-section">
-        <div class="admin-section__header">
-            <h2 class="admin-section__title">Последние регистрации</h2>
-            <a href="{{ route('admin.users') }}" class="admin-section__link">Все пользователи →</a>
-        </div>
-
-        @if($latestUsers->isNotEmpty())
-            <div class="admin-mini-table">
-                <div class="admin-mini-table__row" style="font-weight: bold; color: #aaa; font-size: 14px;">
-                    <div>ID</div>
-                    <div>Имя</div>
-                    <div>Email</div>
-                    <div>Дата</div>
-                </div>
-                @foreach($latestUsers as $user)
-                    <div class="admin-mini-table__row">
-                        <div class="admin-mini-table__id">{{ $user->id }}</div>
-                        <div>{{ $user->name }} {{ $user->surname }}</div>
-                        <div>{{ $user->email }}</div>
-                        <div>{{ $user->created_at->format('d.m.Y') }}</div>
-                    </div>
-                @endforeach
-            </div>
-        @else
-            <div class="admin-mini-table__empty">Пользователей пока нет</div>
-        @endif
     </div>
 </div>
 @endsection

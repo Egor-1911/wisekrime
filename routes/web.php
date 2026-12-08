@@ -76,13 +76,14 @@ Route::middleware(['auth'])->group(function () {
 });
 
 
-//админ панель
+/*
+|--------------------------------------------------------------------------
+| АДМИН-ПАНЕЛЬ (Use Case диаграмма)
+|--------------------------------------------------------------------------
+*/
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
+    // Главная страница
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
-
-    // Пользователи и заказы (только просмотр)
-    Route::get('/users', [AdminController::class, 'users'])->name('users');
-    Route::get('/orders', [AdminController::class, 'orders'])->name('orders');
 
     // Управление товарами (битами) — полный CRUD
     Route::get('/beats', [AdminController::class, 'beats'])->name('beats');

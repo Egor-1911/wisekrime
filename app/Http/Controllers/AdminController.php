@@ -4,11 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Beat;
 use App\Models\Studio;
-use App\Models\User;
-use App\Models\Order;
 use App\Models\Tag;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class AdminController extends Controller
@@ -18,41 +15,11 @@ class AdminController extends Controller
     public function dashboard()
     {
         $stats = [
-            'users'   => User::count(),
             'beats'   => Beat::count(),
-            'orders'  => Order::count(),
             'studios' => Studio::count(),
-            'revenue' => Order::sum('total_price'),
         ];
 
-        // Последние 5 заказов
-        $latestOrders = Order::with('user')
-            ->orderBy('created_at', 'desc')
-            ->take(5)
-            ->get();
-
-        // Последние 5 пользователей
-        $latestUsers = User::orderBy('created_at', 'desc')
-            ->take(5)
-            ->get();
-
-        return view('admin.dashboard', compact('stats', 'latestOrders', 'latestUsers'));
-    }
-
-    /* ==================== ПОЛЬЗОВАТЕЛИ ==================== */
-
-    public function users()
-    {
-        $users = User::with('role')->orderBy('created_at', 'desc')->get();
-        return view('admin.users', compact('users'));
-    }
-
-    /* ==================== ЗАКАЗЫ ==================== */
-
-    public function orders()
-    {
-        $orders = Order::with(['user', 'license'])->orderBy('created_at', 'desc')->get();
-        return view('admin.orders', compact('orders'));
+        return view('admin.dashboard', compact('stats'));
     }
 
     /* ==================== УПРАВЛЕНИЕ ТОВАРАМИ (БИТАМИ) ==================== */
